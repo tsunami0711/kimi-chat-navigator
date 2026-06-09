@@ -1,0 +1,203 @@
+/* ==========================================
+   Kimi Chat Navigator - Styles
+   Matched to Kimi's actual color scheme
+   ========================================== */
+
+/* --- Sidebar --- */
+.kimi-navigator-sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 260px;
+  height: 100vh;
+  background: #f9fbfc;
+  border-left: 1px solid rgba(0, 0, 0, 0.06);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 14px;
+  transition: transform 0.25s ease;
+}
+
+.kimi-navigator-sidebar.hidden {
+  transform: translateX(100%);
+}
+
+/* --- Header --- */
+.kimi-nav-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 10px;
+  flex-shrink: 0;
+}
+
+.kimi-nav-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: rgba(0, 0, 0, 0.9);
+  letter-spacing: -0.01em;
+}
+
+.kimi-nav-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.45);
+  padding: 4px 8px;
+  border-radius: 6px;
+  line-height: 1;
+  transition: background 0.15s, color 0.15s;
+}
+
+.kimi-nav-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: rgba(0, 0, 0, 0.7);
+}
+
+/* --- Nav List --- */
+.kimi-nav-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 10px 12px;
+}
+
+.kimi-nav-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.kimi-nav-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.kimi-nav-list::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 2px;
+}
+
+.kimi-nav-list::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* --- Nav Item (User Message) --- */
+.kimi-nav-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  border-radius: 12px;
+  background: #f5f5f5;
+  transition: background 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+}
+
+.kimi-nav-item:hover {
+  background: #eee;
+}
+
+.kimi-nav-item.active {
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25), 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+/* --- Indicator dot --- */
+.kimi-nav-indicator {
+  flex-shrink: 0;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.18);
+  margin-top: 2px;
+  transition: background 0.15s ease;
+}
+
+.kimi-nav-item:hover .kimi-nav-indicator {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+.kimi-nav-item.active .kimi-nav-indicator {
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* --- Text --- */
+.kimi-nav-text {
+  flex: 1;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.9);
+  word-break: break-word;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-size: 13px;
+}
+
+/* --- Meta --- */
+.kimi-nav-meta {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.35);
+  margin-left: 2px;
+  margin-top: 1px;
+  font-weight: 500;
+}
+
+/* --- Empty State --- */
+.kimi-nav-empty {
+  text-align: center;
+  padding: 48px 20px;
+  color: rgba(0, 0, 0, 0.35);
+  font-size: 13px;
+}
+
+/* --- Toggle Button --- */
+.kimi-navigator-toggle {
+  position: fixed;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 40px;
+  background: #f9fbfc;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-right: none;
+  border-radius: 10px 0 0 10px;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.5);
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+
+.kimi-navigator-toggle:hover {
+  background: #f5f5f5;
+  color: #1783ff;
+}
+
+.kimi-navigator-toggle.hidden {
+  display: none;
+}
+
+/* --- Animation --- */
+@keyframes kimiNavFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.kimi-nav-item {
+  animation: kimiNavFadeIn 0.2s ease;
+}
